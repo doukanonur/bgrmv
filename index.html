@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="Fotoğraf arka planını tarayıcınızda kaldırın. Görselleriniz cihazınızdan ayrılmaz.">
+  <title>bgrmv.com — Fotoğraf arka planını kaldır</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="i18n.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="bgrmv.com home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bgrmv<span class="brand-dot">.</span>com</span></a>
+    <nav class="top-actions" aria-label="Preferences">
+      <div class="lang-wrap">
+        <button class="quiet-button language-button" id="languageButton" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="currentFlag">🇹🇷</span><span id="currentLanguage">Türkçe</span><span class="chevron">⌄</span></button>
+        <div class="language-menu" id="languageMenu" role="listbox" aria-label="Language" hidden></div>
+      </div>
+      <button class="theme-button" id="themeToggle" type="button" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Koyu tema</span></button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+    <section class="hero" id="homeView">
+      <div class="eyebrow"><span class="sparkle">✦</span><span data-i18n="eyebrow">Yapay zekâ ile arka planı kaldır</span></div>
+      <h1 data-i18n="headline">Fotoğrafının<br><span>öznesi öne çıksın.</span></h1>
+      <p class="hero-copy" data-i18n="subhead">Arka planı saniyeler içinde kaldır. Ücretsiz, hızlı ve tamamen cihazında.</p>
+
+      <div class="upload-panel" id="dropZone" tabindex="0" role="button" aria-label="Choose photos">
+        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        <div class="upload-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 32V9m0 0-8 8m8-8 8 8M9 29v9a2 2 0 0 0 2 2h26a2 2 0 0 0 2-2v-9"/></svg></div>
+        <h2 data-i18n="dropTitle">Fotoğrafları buraya sürükle ve bırak</h2>
+        <p><span data-i18n="or">veya</span> <button class="text-button" id="browseButton" type="button" data-i18n="chooseFiles">dosyalarını seç</button></p>
+        <div class="upload-meta"><span data-i18n="fileTypes">JPG, PNG veya WEBP · En fazla 5 fotoğraf</span><span class="privacy-pill"><span></span><span data-i18n="private">Özel ve güvenli</span></span></div>
+      </div>
+      <p class="privacy-note"><span aria-hidden="true">◈</span> <span data-i18n="privacyLine">Fotoğrafların cihazından ayrılmaz. İşlem tarayıcında gerçekleşir.</span></p>
+      <div class="feature-row">
+        <div class="feature"><span class="feature-icon violet">✦</span><div><strong data-i18n="feature1Title">Yapay zekâ destekli</strong><small data-i18n="feature1Text">İnce detaylarda temiz kesim</small></div></div>
+        <div class="feature"><span class="feature-icon green">⌁</span><div><strong data-i18n="feature2Title">Cihazında işlenir</strong><small data-i18n="feature2Text">Fotoğrafların yüklenmez</small></div></div>
+        <div class="feature"><span class="feature-icon orange">↗</span><div><strong data-i18n="feature3Title">Şeffaf PNG</strong><small data-i18n="feature3Text">Yüksek çözünürlüklü çıktı</small></div></div>
+      </div>
+    </section>
+
+    <section class="results-section" id="resultsView" hidden>
+      <div class="results-heading"><div><div class="eyebrow"><span class="sparkle">✦</span><span data-i18n="doneEyebrow">Düzenlemeye hazır</span></div><h1 data-i18n="resultsTitle">Arka plan kaldırıldı.</h1><p data-i18n="resultsSub">Sonuçlarını gözden geçir, düzenle ve indir.</p></div><button class="outline-button" id="newBatchButton" type="button"><span>＋</span><span data-i18n="addMore">Fotoğraf ekle</span></button></div>
+      <div class="privacy-countdown" id="countdown"><span class="countdown-lock" aria-hidden="true">◷</span><span data-i18n="timerPrefix">Gizlilik için dosyalar</span><strong id="timerValue">02:00</strong><span data-i18n="timerSuffix">sonra silinir</span></div>
+      <div class="result-grid" id="resultGrid"></div>
+      <div class="results-footer"><span class="local-caption"><span>◈</span><span data-i18n="localCaption">Dosyaların yalnızca bu cihazda saklanır</span></span><button class="primary-button download-all" id="downloadAllButton" type="button"><span>↓</span><span data-i18n="downloadAll">Tümünü indir</span></button></div>
+    </section>
+
+    <section class="editor-overlay" id="editorOverlay" hidden aria-modal="true" role="dialog" aria-labelledby="editorTitle">
+      <div class="editor-shell">
+        <header class="editor-header"><button class="icon-button" id="closeEditor" aria-label="Close editor" type="button">×</button><div><span class="eyebrow"><span class="sparkle">✦</span><span data-i18n="editorEyebrow">İnce ayar</span></span><h2 id="editorTitle" data-i18n="editorTitle">Alanı Düzenle</h2></div><button class="primary-button save-edit" id="saveEdit" type="button"><span data-i18n="saveChanges">Değişiklikleri kaydet</span><span>✓</span></button></header>
+        <div class="editor-workspace">
+          <aside class="editor-tools">
+            <p class="tool-label" data-i18n="brushMode">FIRÇA MODU</p>
+            <button class="tool-option active" data-mode="erase" type="button"><span class="tool-symbol erase-symbol">−</span><span><strong data-i18n="erase">Sil</strong><small data-i18n="eraseHelp">İstenmeyen alanları kaldır</small></span></button>
+            <button class="tool-option" data-mode="restore" type="button"><span class="tool-symbol restore-symbol">＋</span><span><strong data-i18n="restore">Koru / geri yükle</strong><small data-i18n="restoreHelp">Özneyi geri getir</small></span></button>
+            <div class="tool-divider"></div><label class="slider-label" for="brushSize"><span data-i18n="brushSize">Fırça boyutu</span><strong id="brushValue">32 px</strong></label><input id="brushSize" type="range" min="4" max="160" value="32">
+            <div class="tool-divider"></div><p class="tool-label" data-i18n="zoomLabel">YAKINLAŞTIRMA</p><div class="zoom-control"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><span id="zoomValue">100%</span><button id="zoomIn" type="button" aria-label="Zoom in">＋</button></div>
+            <button class="undo-button" id="undoButton" type="button"><span>↶</span><span data-i18n="undo">Geri al</span><kbd>⌘ Z</kbd></button>
+            <p class="editor-tip"><span>✦</span><span data-i18n="editorTip">İnce kenarları yakınlaştırıp küçük fırçayla düzelt.</span></p>
+          </aside>
+          <div class="canvas-stage" id="canvasStage"><div class="canvas-wrap" id="canvasWrap"><canvas id="editCanvas"></canvas></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© 2025 bgrmv.com</span><span data-i18n="footer">Basitçe. Güvenle. Tarayıcında.</span></footer>
+</body>
+</html>
+<!-- ▂ ▃ ▅ ▆ █doukanonur█ ▆ ▃ ▅ ▂ -->
